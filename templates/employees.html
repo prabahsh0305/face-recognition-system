@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Database | Vision Guard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Custom styles specifically for the table view */
+        .container-wide {
+            max-width: 800px;
+            background: var(--card);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .table {
+            color: var(--text);
+            margin-top: 20px;
+        }
+        .table thead th {
+            border-top: none;
+            border-bottom: 2px solid #334155;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .table td {
+            vertical-align: middle;
+            border-top: 1px solid #334155;
+            padding: 15px;
+        }
+        .emp-id-badge {
+            background: #334155;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            color: #94a3b8;
+        }
+        .btn-delete-small {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .btn-delete-small:hover {
+            background: var(--danger);
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-wide">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="m-0">Employee Database</h3>
+        <span class="badge badge-primary">{{ employees|length }} Registered</span>
+    </div>
+
+    {% if employees %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th class="text-right">Management</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp_id, name in employees.items() %}
+                    <tr>
+                        <td><span class="emp-id-badge">{{ emp_id }}</span></td>
+                        <td style="font-weight: 500;">{{ name }}</td>
+                        <td class="text-right">
+                            <a href="/delete/{{ emp_id }}" class="btn-delete-small">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="py-5 text-center text-muted">
+            <p>No employees found in the database.</p>
+        </div>
+    {% endif %}
+
+    <hr style="border-top: 1px solid #334155; margin: 30px 0;">
+
+    <div class="row">
+        <div class="col-6">
+            <a href="/" class="btn-custom" style="background: #05d3c9; font-size: 0.9rem;">Back to Login</a>
+        </div>
+        <div class="col-6">
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary">🔓LOGOUT</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Security: Redirect if user hits 'back' after logout
+    window.onpopstate = function() {
+        window.location.href = "/logout";
+    };
+</script>
+
+</body>
+</html>

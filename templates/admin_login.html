@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login | Vision Guard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card-container" style="max-width: 400px; border-top: 5px solid var(--admin);">
+        <h3 class="mb-4" style="color: var(--admin);">Admin Access</h3>
+        <form method="POST">
+            <input type="text" name="username" class="form-input" placeholder="Username" required>
+            <input type="password" name="password" class="form-input" placeholder="Password" required>
+            <button class="btn-custom btn-admin">AUTHORIZE LOGIN</button>
+        </form>
+        <a href="/" class="small text-muted mt-3 d-block">Back to Public Portal</a>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert alert-danger mt-3 small" style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: white;">
+              {{ messages[0] }}
+            </div>
+          {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>

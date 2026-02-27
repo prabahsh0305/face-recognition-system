@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vision Guard | AI Login</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card-container">
+        <h2 class="mb-1" style="font-weight: 800; color: #3b82f6;">VISION GUARD</h2>
+        <p class="text-muted mb-4">Biometric Security Interface</p>
+
+        <div class="camera-box">
+            <img src="{{ url_for('video_feed') }}" width="100%" style="border-radius: 8px;">
+            <div id="dashboard-info" class="mt-3" style="min-height: 30px;"></div>
+        </div>
+
+        <button id="scanBtn" class="btn-custom btn-scan w-100 mb-3" style="border:none;">
+            🔍 SCAN & VERIFY
+        </button>
+
+        <div class="row no-gutters">
+            <div class="col-6 pr-1">
+                <a href="{{ url_for('start_camera') }}" class="btn-custom" style="background: #40eb5c83; font-size: 0.8rem;">START CAMERA</a>
+            </div>
+            <div class="col-6 pl-1">
+                <a href="{{ url_for('stop_camera') }}" class="btn-custom btn-danger" style="font-size: 0.8rem;">STOP CAMERA</a>
+            </div>
+        </div>
+
+        <hr style="border-top: 1px solid #334155; margin: 20px 0;">
+
+        <div class="row no-gutters">
+            <div class="col-6 pr-1">
+                <a href="{{ url_for('register') }}" class="btn-custom btn-reg" style="font-size: 0.85rem;">REGISTER USER</a>
+            </div>
+            <div class="col-6 pl-1">
+                <a href="{{ url_for('employees') }}" class="btn-custom btn-admin" style="font-size: 0.85rem;">ADMIN PANEL</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert-msg mt-3">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+    </div>
+
+<script>
+    // Link the main button to the scanning logic
+    document.getElementById('scanBtn').addEventListener('click', function() {
+        const dashboard = document.getElementById('dashboard-info');
+        dashboard.innerHTML = '<span style="color: #6366f1;">Processing Biometrics...</span>';
+        
+        fetch('/scan_now')
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    dashboard.innerHTML = ''; 
+                    alert("✅ ACCESS GRANTED\nWelcome, " + data.name + "!");
+                } else if (data.status === "fail") {
+                    dashboard.innerHTML = '<div style="color: #ef4444; border: 1px solid #ef4444; padding: 10px; border-radius: 8px;">❌ NO MATCH FOUND</div>';
+                } else {
+                    dashboard.innerHTML = '<span style="color: #f59e0b;">Error: ' + data.message + '</span>';
+                }
+            })
+            .catch(err => {
+                dashboard.innerHTML = '<span style="color: #ef4444;">System Offline.</span>';
+            });
+    });
+</script>
+</body>
+</html>

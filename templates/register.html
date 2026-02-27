@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register | Vision Guard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card-container" style="border-top: 5px solid var(--success);">
+        <h3 class="mb-4">User Enrollment</h3>
+        <div class="camera-box" style="border-color: var(--success);">
+            <img src="{{ url_for('register_feed') }}" style="width: 100%;">
+        </div>
+        <form method="POST">
+            <input type="text" name="emp_id" class="form-input" placeholder="Employee ID" required>
+            <input type="text" name="name" class="form-input" placeholder="Full Name" required>
+            <button type="submit" class="btn-custom btn-reg">SAVE REGISTRATION</button>
+            <a href="/stop_register_camera" class="btn-custom btn-stop">CANCEL</a>
+        </form>
+    </div>
+</body>
+</html>
